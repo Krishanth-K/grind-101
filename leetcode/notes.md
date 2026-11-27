@@ -1,3 +1,5 @@
+create subsets/disjoint subsets etc etc -> bitmasks
+
 # Pointer logic
 
 - Reserve space in a map to reduce the "reallocation cost"
