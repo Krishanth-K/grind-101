@@ -1,5 +1,4 @@
-#include <iostream>
-#include <string>
+#include <iostream> #include <string>
 #include <unordered_map>
 #include <vector>
 using std::cout, std::endl, std::vector, std::string;
@@ -41,39 +40,39 @@ class Solution {
 		return memo[i] = ways;
 	}
 
-	int numDecodings(string s)
-	{
-		std::unordered_map<int, int> memo;
-		return decode(s, 0, memo);
-	}
-
-	// Bottom-up with full dp table (O(n) time, O(n) space) - easier to understand
-	int numDecodingsTable(string s)
+	int decodeBotUp(const string &s)
 	{
 		int n = s.size();
-
-		// dp[i] = number of ways to decode s[i..n-1]
 		vector<int> dp(n + 1, 0);
 
-		dp[n] = 1; // base case: empty string has exactly 1 way to decode (do nothing)
+		// empty string
+		dp[n] = 1;
 
-		// fill right to left
+		// dp[i] = dp[i + 1](consume 1 digit) +
+		//         dp[i + 2](consume 2 digits)
+
 		for (int i = n - 1; i >= 0; i--)
 		{
+			// invalid at s[i] -> deadend
+			// (dp[i] aleady initialised to 0)
 			if (s[i] == '0')
-			{
-				dp[i] = 0; // '0' can't start any valid code, dead end
 				continue;
-			}
 
-			dp[i] = dp[i + 1]; // always try taking 1 digit
+			dp[i] = dp[i + 1];
 
-			// also try taking 2 digits if in bounds and valid (10-26)
 			if (i + 1 < n && verify(s, i, 2))
+				// consume two digits
 				dp[i] += dp[i + 2];
 		}
 
-		return dp[0]; // answer: ways to decode entire string
+		return dp[0];
+	}
+
+	int numDecodings(string s)
+	{
+		std::unordered_map<int, int> memo;
+		// return decode(s, 0, memo);
+		return decodeBotUp(s);
 	}
 
 	// Bottom-up iterative approach (O(n) time, O(1) space)
@@ -112,16 +111,6 @@ class Solution {
 int main()
 {
 	Solution soln;
-	cout << soln.numDecodings("12")    << endl; // 2
-	cout << soln.numDecodings("226")   << endl; // 3
-	cout << soln.numDecodings("06")    << endl; // 0
-	cout << soln.numDecodings("106")   << endl; // 1
-	cout << soln.numDecodings("11106") << endl; // 2
-	cout << "---" << endl;
-	cout << soln.numDecodingsDP("12")    << endl; // 2
-	cout << soln.numDecodingsDP("226")   << endl; // 3
-	cout << soln.numDecodingsDP("06")    << endl; // 0
-	cout << soln.numDecodingsDP("106")   << endl; // 1
-	cout << soln.numDecodingsDP("11106") << endl; // 2
+	cout << soln.numDecodings("0");
 	return 0;
 }
