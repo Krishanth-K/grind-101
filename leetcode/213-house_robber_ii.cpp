@@ -8,10 +8,12 @@ class Solution {
 	int house_rob_1(const vector<int> &nums)
 	{
 		int n = nums.size();
+
 		vector<int> dp(n, 0);
 
 		dp[0] = nums[0];
-		dp[1] = std::max(dp[0], nums[1]);
+		if (n > 1)
+			dp[1] = std::max(dp[0], nums[1]);
 
 		for (int i = 2; i < n; i++)
 		{
@@ -25,6 +27,13 @@ class Solution {
 		// run normal house robber twice - once without first house and once
 		// without the last house as both first and last cant be included
 		// together
+
+		int n = nums.size();
+		if (n == 0)
+			return 0;
+		if (n < 2)
+			return *std::max_element(nums.begin(), nums.end());
+
 		return std::max(house_rob_1(vector<int>(nums.begin(), nums.end() - 1)),
 		                house_rob_1(vector<int>(nums.begin() + 1, nums.end())));
 	}
